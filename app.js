@@ -761,19 +761,6 @@ const STICKERS = {
       showToast(val ? "เชื่อม Google Sheets แล้ว!" : "ล้างลิงก์ Google Sheets แล้ว");
     });
 
-    // Init
-    renderProfile();
-    renderDiary();
-    renderHome();
-    renderGallery();
-    applyTheme(siteTheme, true);
-    renderGbStickerPicker();
-    renderGuestbookCards();
-    if (activeSongUrl) {
-      document.getElementById("songLinkInput").value = activeSongUrl;
-      loadSongFromUrl(activeSongUrl, true);
-    }
-
 // --- Home Overview & Photo Gallery ---
 const DEFAULT_GALLERY = [
   { id: "ph1", src: "images/gallery_01.jpg", caption: "001 · monochrome", date: "27.12.2026" },
@@ -901,3 +888,16 @@ document.getElementById("galleryForm").addEventListener("submit", e => {
   renderGallery();
   showToast("เพิ่มรูปลงแกลเลอรีแล้ว!");
 });
+
+    // Init
+    renderProfile();
+    renderDiary();
+    renderHome();
+    renderGallery();
+    applyTheme(siteTheme, true);
+    renderGbStickerPicker();
+    renderGuestbookCards();
+    if (activeSongUrl) {
+      document.getElementById("songLinkInput").value = activeSongUrl;
+      loadSongFromUrl(activeSongUrl, true);
+    }
