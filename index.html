@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#111111" id="metaThemeColor" />
+  <title>angxx1. — personal diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Bubblegum+Sans&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Special+Elite&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <!-- Floating Y2K Scrapbook Stickers -->
+    <img class="corner-sticker corner-tl" src="images/y2k_bunny_miffy.png" alt="" aria-hidden="true" />
+    <img class="corner-sticker corner-tr" src="images/y2k_ghost.png" alt="" aria-hidden="true" />
+    <img class="corner-sticker corner-bl" src="images/y2k_cassette.png" alt="" aria-hidden="true" />
+    <img class="corner-sticker corner-br" src="images/y2k_teddy.png" alt="" aria-hidden="true" />
+
+    <div class="stitch-frame">
+      <div class="piano-top" aria-hidden="true"></div>
+
+      <header class="header-card">
+        <div class="header-title-wrap">
+          <img class="header-bow" src="images/polka_bow_note.png" alt="polka dot bow sticker" />
+          <div>
+            <h1 class="site-title font-star" id="uiSiteTitle">angxx1.</h1>
+            <p class="site-sub font-typewriter" id="uiSiteSub"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 1 1 4 0v5"/><path d="M13 10V4.5a2 2 0 1 1 4 0V11"/><path d="M6 15a6 6 0 1 1 12 0c0 3-2.5 5-6 5s-6-2-6-5Z"/><circle cx="10" cy="14.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="14" cy="14.5" r="0.8" fill="currentColor" stroke="none"/><path d="M11 17l1 .8 1-.8"/></svg> ˚ @angxxl1 · my lil monochrome diary ⊹ ࣪ ˖</p>
+          </div>
+        </div>
+        <div class="status-stack">
+          <span class="pill" id="uiStatus1"><span class="pill-dot"></span> e𓈒 ݄✿ᣟ 𓐇 i miss my bf 𓈒ּ ㅠㅠ</span>
+          <span class="pill" id="uiStatus2">᱖ ྀི༷ㅅ `͈ 𓏼 )ა Იᰍ ᣟ݂ ݂ 𓏫 ࿔ 𓎐𓈒 ♪ᣟ</span>
+        </div>
+      </header>
+
+      <div class="badge-marquee">
+        <div class="badge-cluster">
+          <img src="images/badge_wings.png" alt="wings badge" />
+          <img src="images/badge_heart_dot.png" alt="heart badge" />
+          <img src="images/badge_note_heart.png" alt="music note badge" />
+          <img src="images/badge_paws.png" alt="paws badge" />
+          <span class="font-typewriter" style="font-size:0.72rem;color:var(--ink-soft);"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg> ᰔᩚ 𓏽 welcome to my quiet space <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-3-4-8-5-9-1s4 5 9 1Z"/><path d="M12 12c3-4 8-5 9-1s-4 5-9 1Z"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M10.5 13.5 8 19"/><path d="M13.5 13.5 16 19"/></svg></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="pill font-typewriter" id="headerStats" style="padding:3px 10px;">1 entry · 0 hearts</span>
+          <button class="btn" id="openSettingsBtn" type="button" style="padding:3px 10px;font-size:0.72rem;" title="ตั้งค่าหน้าเว็บ"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg> ตั้งค่า</button>
+        </div>
+      </div>
+
+      <nav class="tabs-bar" aria-label="Site navigation">
+        <button class="tab-btn active" data-tab="home" type="button"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg> home</button>
+        <button class="tab-btn" data-tab="diary" type="button"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 1 1 4 0v5"/><path d="M13 10V4.5a2 2 0 1 1 4 0V11"/><path d="M6 15a6 6 0 1 1 12 0c0 3-2.5 5-6 5s-6-2-6-5Z"/><circle cx="10" cy="14.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="14" cy="14.5" r="0.8" fill="currentColor" stroke="none"/><path d="M11 17l1 .8 1-.8"/></svg> diary</button>
+        <button class="tab-btn" data-tab="archive" type="button"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg> archive</button>
+        <button class="tab-btn" data-tab="gallery" type="button"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-6 6-2-2-5 5"/></svg> gallery</button>
+        <button class="tab-btn" data-tab="about" type="button"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg> about</button>
+        <button class="tab-btn" data-tab="guestbook" type="button"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> guestbook</button>
+      </nav>
+
+      <!-- TAB 0: HOME (Overview / Landing Card) -->
+      <section class="tab-panel active" id="tab-home">
+        <div class="home-welcome">
+          <img src="images/gb_sparkle.png" alt="" style="height:20px;width:auto;" />
+          <span class="font-star" style="font-size:1.15rem;">welcome to angxx1.</span>
+          <img src="images/gb_sparkle.png" alt="" style="height:20px;width:auto;" />
+        </div>
+
+        <div class="home-top-grid">
+          <div class="info-box home-profile-mini">
+            <div class="home-avatar-sm">
+              <img id="homeAvatarImg" src="images/piano_heart.png" alt="avatar" />
+            </div>
+            <div class="font-star" style="font-size:1.15rem;" id="homeHandle">@angxxl1</div>
+            <div style="font-size:0.78rem;color:var(--ink-soft);margin-top:4px;line-height:1.5;" id="homeMeta"></div>
+            <div class="home-quick-btns">
+              <button class="btn" type="button" data-jump-tab="about">ดู bio</button>
+              <button class="btn" type="button" data-jump-tab="guestbook">สมุดเยี่ยม</button>
+            </div>
+          </div>
+
+          <div class="home-right-col">
+            <div class="info-box">
+              <div class="section-tag font-pixel"><span>daily mood</span><img src="images/gb_bow.png" alt="" style="height:18px;width:auto;" /></div>
+              <p class="home-mood-text" id="homeMoodText"></p>
+            </div>
+
+            <div class="info-box home-latest-box">
+              <div class="section-tag font-pixel"><span>latest diary log</span><button class="btn" type="button" data-jump-tab="diary" style="padding:2px 9px;font-size:0.66rem;">อ่านทั้งหมด →</button></div>
+              <div style="margin-top:8px;">
+                <div class="font-typewriter" style="font-size:0.7rem;color:var(--ink-muted);" id="homeLatestDate"></div>
+                <div class="font-star" style="font-size:1.15rem;margin:2px 0 4px;" id="homeLatestTitle"></div>
+                <p class="home-latest-excerpt" id="homeLatestBody"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box" style="margin-bottom:14px;">
+          <div class="section-tag font-pixel" style="margin-bottom:8px;">
+            <span>tiny facts about me</span>
+            <img src="images/gb_star.png" alt="" style="height:18px;width:auto;" />
+          </div>
+          <ul style="margin:0;padding-left:18px;font-size:0.86rem;line-height:1.8;color:var(--ink-soft);">
+            <li>i absolutely hate fish and tomatoes</li>
+            <li>i spend the whole day looking for something to do like im actually obsessed lol</li>
+          </ul>
+        </div>
+
+        <!-- Bottom Bar: My favorite (exact requested order: jonggun, sweet, food, codeine) -->
+        <div class="info-box fav-bar-box">
+          <div class="section-tag font-pixel" style="justify-content:center;gap:8px;margin-bottom:10px;">
+            <img src="images/gb_heart_tag.png" alt="" style="height:18px;width:auto;" />
+            <span>My favorite</span>
+            <img src="images/gb_heart_tag.png" alt="" style="height:18px;width:auto;" />
+          </div>
+          <div class="fav-grid">
+            <div class="fav-item">
+              <div class="fav-icon-box fav-photo-frame">
+                <img src="images/fav_jonggun.jpg" alt="jonggun" />
+              </div>
+              <span class="fav-label font-typewriter">jonggun</span>
+            </div>
+            <div class="fav-item">
+              <div class="fav-icon-box">
+                <img src="images/fav_sweet.png" alt="sweet" />
+              </div>
+              <span class="fav-label font-typewriter">sweet</span>
+            </div>
+            <div class="fav-item">
+              <div class="fav-icon-box">
+                <img src="images/fav_food.png" alt="food" />
+              </div>
+              <span class="fav-label font-typewriter">food</span>
+            </div>
+            <div class="fav-item">
+              <div class="fav-icon-box fav-photo-frame">
+                <img src="images/fav_codeine.gif" alt="codeine" />
+              </div>
+              <span class="fav-label font-typewriter">codeine</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: DIARY -->
+      <section class="tab-panel" id="tab-diary">
+        <div class="diary-spread">
+          <aside class="diary-left">
+            <img class="left-banner" src="images/banner_notes.png" alt="music notes banner" />
+            <div class="section-tag font-pixel">
+              <span><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg> entries</span>
+              <button class="btn" id="openComposerBtn" type="button" style="padding:3px 9px;font-size:0.68rem;">+ เขียนใหม่</button>
+            </div>
+            <div class="entry-index" id="entryIndex"></div>
+
+            <!-- Music Player (load & play directly from link) -->
+            <div class="music-box">
+              <div class="music-head">
+                <img class="music-ipod" src="images/y2k_ipod.png" alt="iPod" />
+                <button class="play-btn" id="playToggleBtn" type="button" aria-label="Play or pause linked audio"><svg class="svg-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11-7Z"/></svg></button>
+                <div class="music-meta">
+                  <div class="music-track font-typewriter" id="trackName">no track loaded</div>
+                  <div class="music-sub" id="trackState">วางลิงก์ YouTube / Spotify / SoundCloud / .mp3</div>
+                </div>
+              </div>
+              <div class="song-link-row">
+                <input id="songLinkInput" type="url" placeholder="วางลิงก์เพลง YouTube / Spotify / SoundCloud / .mp3" />
+                <button class="btn btn-primary" id="loadSongBtn" type="button" style="padding:3px 9px;font-size:0.68rem;">เปิด</button>
+                <button class="btn" id="clearSongBtn" type="button" style="padding:3px 8px;font-size:0.68rem;" title="ล้างเพลง">ล้าง</button>
+              </div>
+              <div class="song-embed-wrap" id="songEmbedWrap"></div>
+            </div>
+          </aside>
+
+          <article class="diary-right">
+            <div class="entry-header">
+              <div>
+                <div class="entry-date font-typewriter" id="entryDate"></div>
+                <h2 class="entry-title font-star" id="entryTitle"></h2>
+                <span class="mood-chip font-typewriter" id="entryMood"></span>
+              </div>
+              <img class="entry-sticker" id="entrySticker" src="images/bunny_piano.png" alt="entry sticker" />
+            </div>
+
+            <div class="entry-body" id="entryBody"></div>
+
+            <div class="entry-deco-row">
+              <img src="images/y2k_white_bow.png" alt="" />
+              <span style="font-size:0.78rem;color:var(--ink-muted);">⊹ ࣪ ˖ <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg> <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 1 1 4 0v5"/><path d="M13 10V4.5a2 2 0 1 1 4 0V11"/><path d="M6 15a6 6 0 1 1 12 0c0 3-2.5 5-6 5s-6-2-6-5Z"/><circle cx="10" cy="14.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="14" cy="14.5" r="0.8" fill="currentColor" stroke="none"/><path d="M11 17l1 .8 1-.8"/></svg> 𓏽 ˖ ࣪ ⊹</span>
+              <img src="images/y2k_cd.png" alt="" />
+            </div>
+
+            <div class="entry-footer">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn" id="likeEntryBtn" type="button">
+                  <span id="likeHeartIcon"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg></span>
+                  <span id="likeCount">0</span>
+                </button>
+                <button class="btn" id="copyEntryBtn" type="button"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> คัดลอกโพสต์</button>
+              </div>
+              <div class="page-nav">
+                <button class="btn" id="prevPageBtn" type="button">←</button>
+                <span class="page-counter font-typewriter" id="pageCounter">1 / 1</span>
+                <button class="btn" id="nextPageBtn" type="button">→</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 2: ARCHIVE -->
+      <section class="tab-panel" id="tab-archive">
+        <div class="filter-row">
+          <div class="filter-group" id="archiveFilters">
+            <button class="btn btn-primary" data-filter="all" type="button">ทั้งหมด</button>
+            <button class="btn" data-filter="diary" type="button">diary</button>
+            <button class="btn" data-filter="minecraft" type="button">minecraft</button>
+            <button class="btn" data-filter="เพลง" type="button">เพลง</button>
+            <button class="btn" data-filter="ดึกๆ" type="button">ดึกๆ</button>
+          </div>
+          <span class="font-typewriter" style="font-size:0.75rem;color:var(--ink-soft);" id="archiveCount"></span>
+        </div>
+        <div class="archive-grid" id="archiveGrid"></div>
+      </section>
+
+      <!-- TAB: GALLERY -->
+      <section class="tab-panel" id="tab-gallery">
+        <div class="filter-row">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="font-pixel" style="font-size:0.86rem;">photo gallery</span>
+            <span class="pill font-typewriter" id="galleryCountPill" style="padding:2px 10px;font-size:0.68rem;">1 photo</span>
+          </div>
+          <button class="btn btn-primary" id="openGalleryModalBtn" type="button">+ เพิ่มรูปภาพ</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+
+      <!-- TAB 3: ABOUT (Editable Bio & Profile) -->
+      <section class="tab-panel" id="tab-about">
+        <div class="about-grid">
+          <div class="profile-card">
+            <div class="avatar-circle">
+              <img id="uiAvatarImg" src="images/piano_heart.png" alt="profile avatar" />
+            </div>
+            <div class="font-star" style="font-size:1.35rem;" id="uiProfileHandle">@angxxl1</div>
+            <div style="font-size:0.8rem;color:var(--ink-soft);margin-top:4px;line-height:1.5;">
+              <div id="uiAge"></div>
+              <div id="uiPronouns"></div>
+            </div>
+            <button class="btn btn-primary" id="openProfileBtn" type="button" style="margin-top:10px;width:100%;justify-content:center;"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> แก้ไขโปรไฟล์ / bio</button>
+
+            <div class="about-links" id="uiLinksWrap"></div>
+          </div>
+
+          <div class="about-info">
+            <img class="left-banner" src="images/banner_angel.png" alt="angel banner" style="max-height:72px;object-fit:cover;" />
+
+            <div class="info-box">
+              <div class="section-tag font-pixel">
+                <span><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 1 1 4 0v5"/><path d="M13 10V4.5a2 2 0 1 1 4 0V11"/><path d="M6 15a6 6 0 1 1 12 0c0 3-2.5 5-6 5s-6-2-6-5Z"/><circle cx="10" cy="14.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="14" cy="14.5" r="0.8" fill="currentColor" stroke="none"/><path d="M11 17l1 .8 1-.8"/></svg> bio card</span>
+                <img src="images/note_clip.png" alt="" style="height:20px;width:auto;" />
+              </div>
+              <div class="bio-center-box" id="uiCenterBio"></div>
+            </div>
+
+            <div class="two-col-mini">
+              <div class="info-box">
+                <h3 class="font-pixel" style="margin:0 0 6px;font-size:0.76rem;"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg> likes</h3>
+                <div id="uiLikes" style="font-size:0.82rem;line-height:1.75;white-space:pre-line;text-align:center;"></div>
+              </div>
+              <div class="info-box">
+                <h3 class="font-pixel" style="margin:0 0 6px;font-size:0.76rem;">୨゛agreements</h3>
+                <div id="uiAgreements" style="font-size:0.84rem;line-height:1.7;white-space:pre-line;"></div>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <h3 class="font-pixel" style="margin:0 0 4px;font-size:0.76rem;"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/></svg> my sticker box</h3>
+              <div class="sticker-strip">
+                <img src="images/y2k_white_bow.png" alt="white bow" />
+                <img src="images/piano_bow.png" alt="piano bow" />
+                <img src="images/piano_heart.png" alt="piano heart" />
+                <img src="images/note_clip.png" alt="note clip" />
+                <img src="images/beret.png" alt="beret" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: GUESTBOOK (Custom Monochrome Pill Cards + Google Sheets API) -->
+      <section class="tab-panel" id="tab-guestbook">
+        <div class="gb-hero">
+          <img class="gb-curtain" src="images/gb_curtain.png" alt="" aria-hidden="true" />
+          <div class="gb-title-bar">
+            <img class="bar-bg" src="images/gb_bar_frame.png" alt="" aria-hidden="true" />
+            <div class="bar-text font-star">
+              <img src="images/gb_sparkle.png" alt="" style="height:22px;width:auto;" />
+              <span>guestbook</span>
+              <img src="images/gb_sparkle.png" alt="" style="height:22px;width:auto;" />
+            </div>
+          </div>
+          <div class="gb-status-row">
+            <span class="pill font-typewriter" id="gbSyncBadge" style="font-size:0.7rem;">preview mode · ยังไม่ได้ต่อลิงก์ Google Sheets</span>
+            <span class="pill font-typewriter" id="gbCountPill" style="font-size:0.7rem;">0 notes</span>
+          </div>
+        </div>
+
+        <div class="gb-custom-grid">
+          <form class="gb-compose-card" id="gbCustomForm">
+            <img class="gb-stripe-deco" src="images/gb_stripe_bar.png" alt="" aria-hidden="true" />
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="font-pixel" style="font-size:0.78rem;">leave a note</span>
+              <img src="images/gb_bow.png" alt="" style="height:28px;width:auto;" />
+            </div>
+            <div class="field">
+              <label for="gbNameInput">ชื่อ / @handle</label>
+              <input id="gbNameInput" type="text" maxlength="28" placeholder="เช่น @lil_bunny" required />
+            </div>
+            <div class="field">
+              <label>เลือกสติกเกอร์ประจำโน้ต</label>
+              <div class="sticker-picker" id="gbStickerPicker"></div>
+            </div>
+            <div class="field">
+              <label for="gbMsgInput">ข้อความสั้นๆ</label>
+              <textarea id="gbMsgInput" rows="3" maxlength="220" placeholder="ฝากข้อความไว้ได้เลย ไม่ต้องรอตอบกลับนะ..." required></textarea>
+            </div>
+            <button class="btn btn-primary" id="gbSubmitBtn" type="submit" style="justify-content:center;padding:8px 14px;">
+              ส่งโน้ตลงสมุดเยี่ยม
+            </button>
+          </form>
+
+          <div>
+            <div class="gb-cards-wrap" id="gbCardsWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="font-typewriter"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 1 1 4 0v5"/><path d="M13 10V4.5a2 2 0 1 1 4 0V11"/><path d="M6 15a6 6 0 1 1 12 0c0 3-2.5 5-6 5s-6-2-6-5Z"/><circle cx="10" cy="14.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="14" cy="14.5" r="0.8" fill="currentColor" stroke="none"/><path d="M11 17l1 .8 1-.8"/></svg> angxx1. · hosted on GitHub Pages · no drama pls <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg></div>
+        <img class="footer-banner" src="images/banner_music.png" alt="music banner" />
+      </footer>
+    </div>
+  </div>
+
+  <!-- Composer Modal -->
+  <div class="modal-backdrop" id="composerModal" role="dialog" aria-modal="true" aria-labelledby="composerTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="composerTitle" class="font-pixel" style="margin:0;font-size:0.88rem;"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> เขียนไดอารี่หน้าใหม่</h3>
+        <button class="btn" id="closeComposerBtn" type="button" style="padding:3px 10px;">ปิด</button>
+      </div>
+      <form id="composerForm" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="field">
+          <label for="newDate">วันที่</label>
+          <input id="newDate" type="text" required />
+        </div>
+        <div class="field">
+          <label for="newTitle">หัวข้อ (เช่น diary 002)</label>
+          <input id="newTitle" type="text" maxlength="60" placeholder="diary 002" required />
+        </div>
+        <div class="field">
+          <label for="newTag">หมวด</label>
+          <select id="newTag">
+            <option value="diary">diary</option>
+            <option value="minecraft">minecraft</option>
+            <option value="เพลง">เพลง</option>
+            <option value="ดึกๆ">ดึกๆ</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>เลือกสติกเกอร์</label>
+          <div class="sticker-picker" id="stickerPicker"></div>
+        </div>
+        <div class="field">
+          <label for="newBody">เรื่องราวที่อยากเล่า</label>
+          <textarea id="newBody" rows="5" placeholder="write whatever is on your mind..." required></textarea>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button class="btn" id="cancelComposerBtn" type="button">ยกเลิก</button>
+          <button class="btn btn-primary" type="submit">บันทึกหน้าใหม่</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profile / Bio Editor Modal -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="profileModalTitle" class="font-pixel" style="margin:0;font-size:0.88rem;"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> แก้ไขโปรไฟล์ & bio</h3>
+        <button class="btn" id="closeProfileBtn" type="button" style="padding:3px 10px;">ปิด</button>
+      </div>
+      <form id="profileForm" style="display:flex;flex-direction:column;gap:9px;">
+        <div class="field">
+          <label for="pAvatarFile">อัปโหลดรูปโปรไฟล์ใหม่ (หรือเลือกสติกเกอร์ด้านล่าง)</label>
+          <input id="pAvatarFile" type="file" accept="image/*" />
+        </div>
+        <div class="field">
+          <label>หรือใช้สติกเกอร์เป็นรูปโปรไฟล์</label>
+          <div class="sticker-picker" id="avatarStickerPicker"></div>
+        </div>
+        <div class="two-col-mini">
+          <div class="field">
+            <label for="pTitle">ชื่อหัวเว็บ</label>
+            <input id="pTitle" type="text" required />
+          </div>
+          <div class="field">
+            <label for="pHandle">@handle</label>
+            <input id="pHandle" type="text" required />
+          </div>
+        </div>
+        <div class="two-col-mini">
+          <div class="field">
+            <label for="pAge">อายุ</label>
+            <input id="pAge" type="text" />
+          </div>
+          <div class="field">
+            <label for="pPronouns">สรรพนาม</label>
+            <input id="pPronouns" type="text" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="pCenterBio">ข้อความกลาง bio</label>
+          <textarea id="pCenterBio" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label for="pLikes">likes</label>
+          <textarea id="pLikes" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label for="pAgreements">agreements</label>
+          <textarea id="pAgreements" rows="4"></textarea>
+        </div>
+        <div class="field">
+          <label for="pStatus1">status บรรทัด 1</label>
+          <input id="pStatus1" type="text" />
+        </div>
+        <div class="field">
+          <label for="pStatus2">status บรรทัด 2</label>
+          <input id="pStatus2" type="text" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+          <button class="btn" id="resetProfileBtn" type="button">รีเซ็ตค่าเริ่มต้น</button>
+          <button class="btn btn-primary" type="submit">บันทึกโปรไฟล์</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Photo Modal -->
+  <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-head">
+        <h3 id="galleryModalTitle" class="font-pixel" style="margin:0;font-size:0.88rem;">เพิ่มรูปลงแกลเลอรี</h3>
+        <button class="btn" id="closeGalleryModalBtn" type="button" style="padding:3px 10px;">ปิด</button>
+      </div>
+      <form id="galleryForm" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="field">
+          <label for="gPhotoFile">อัปโหลดรูปจากเครื่อง</label>
+          <input id="gPhotoFile" type="file" accept="image/*" />
+        </div>
+        <div class="field">
+          <label for="gPhotoUrl">หรือวางลิงก์รูปภาพ (URL)</label>
+          <input id="gPhotoUrl" type="url" placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label for="gPhotoCaption">คำอธิบายสั้นๆ</label>
+          <input id="gPhotoCaption" type="text" maxlength="80" placeholder="เช่น fav moment today" required />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button class="btn" id="cancelGalleryModalBtn" type="button">ยกเลิก</button>
+          <button class="btn btn-primary" type="submit">บันทึกรูปภาพ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="modal-card lightbox-card">
+      <div class="modal-head" style="margin-bottom:8px;">
+        <span class="font-typewriter" id="lightboxCaption" style="font-size:0.82rem;"></span>
+        <button class="btn" id="closeLightboxBtn" type="button" style="padding:3px 10px;">ปิด</button>
+      </div>
+      <img id="lightboxImg" src="" alt="" style="width:100%;max-height:70vh;object-fit:contain;border-radius:12px;border:1.5px solid var(--border);background:#111;" />
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+        <span class="font-typewriter" id="lightboxDate" style="font-size:0.72rem;color:var(--ink-muted);"></span>
+        <button class="btn" id="deleteGalleryBtn" type="button">ลบรูปนี้</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card" style="max-width:400px;">
+      <div class="modal-head">
+        <h3 id="settingsModalTitle" class="font-pixel" style="margin:0;font-size:0.88rem;"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg> ตั้งค่าหน้าเว็บ</h3>
+        <button class="btn" id="closeSettingsBtn" type="button" style="padding:3px 10px;">ปิด</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="field">
+          <label>ธีมสีของหน้าเว็บ (สลับสีกล่อง Giscus ให้เข้ากันอัตโนมัติ)</label>
+          <div class="theme-toggle-group">
+            <button class="btn" id="themeLightBtn" type="button" style="justify-content:center;padding:10px 12px;"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg> ธีมขาว (สว่าง)</button>
+            <button class="btn" id="themeDarkBtn" type="button" style="justify-content:center;padding:10px 12px;"><svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg> ธีมดำ (มืด)</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="gbApiUrlInput">ลิงก์ Google Sheets Web App (Apps Script) สำหรับ Guestbook สาธารณะ</label>
+          <input id="gbApiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <button class="btn btn-primary" id="saveGbApiBtn" type="button" style="justify-content:center;">บันทึกลิงก์ Guestbook</button>
+        <p style="margin:0;font-size:0.72rem;color:var(--ink-muted);line-height:1.5;">
+          วางลิงก์จาก Google Apps Script แล้วกดบันทึก เพื่อดึงและบันทึกคอมเมนต์จริงลง Google Sheet ของตัวเองได้เลยครับ
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
