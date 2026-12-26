@@ -211,6 +211,8 @@ const STICKERS = {
     function switchTab(name) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+      if (name === "home") renderHome();
+      if (name === "gallery") renderGallery();
       if (name === "archive") renderArchive();
       if (name === "guestbook") ensureGiscusLoaded();
     }
@@ -328,6 +330,7 @@ const STICKERS = {
       e.target.reset();
       closeComposer();
       renderDiary();
+      renderHome();
       if (guestbookApiUrl) {
         try {
           await fetch(guestbookApiUrl, {
@@ -403,6 +406,7 @@ const STICKERS = {
       };
       saveJSON("angxx1_profile_v3", profile);
       renderProfile();
+      renderHome();
       closeProfile();
       showToast("อัปเดตโปรไฟล์และ bio แล้ว");
     });
@@ -760,6 +764,8 @@ const STICKERS = {
     // Init
     renderProfile();
     renderDiary();
+    renderHome();
+    renderGallery();
     applyTheme(siteTheme, true);
     renderGbStickerPicker();
     renderGuestbookCards();
@@ -767,3 +773,127 @@ const STICKERS = {
       document.getElementById("songLinkInput").value = activeSongUrl;
       loadSongFromUrl(activeSongUrl, true);
     }
+
+// --- Home Overview & Photo Gallery ---
+const DEFAULT_GALLERY = [
+  { id: "ph1", src: "images/fav_jonggun.jpg", caption: "jonggun", date: "27.12.2026" }
+];
+let galleryPhotos = loadJSON("angxx1_gallery_v1", DEFAULT_GALLERY);
+let pendingGalleryData = "";
+let activeLightboxId = null;
+
+function renderHome() {
+  const hAvatar = document.getElementById("homeAvatarImg");
+  if (hAvatar) {
+    if (profile.avatarType === "upload" && profile.avatarValue) {
+      hAvatar.src = profile.avatarValue;
+      hAvatar.classList.add("photo-cover");
+    } else {
+      hAvatar.src = STICKERS[profile.avatarValue] || STICKERS.piano_heart;
+      hAvatar.classList.remove("photo-cover");
+    }
+  }
+  const hHandle = document.getElementById("homeHandle");
+  if (hHandle) hHandle.textContent = profile.handle;
+  const hMeta = document.getElementById("homeMeta");
+  if (hMeta) hMeta.textContent = `${profile.age} · ${profile.pronouns}`;
+  const hMood = document.getElementById("homeMoodText");
+  if (hMood) hMood.textContent = `${profile.status1}
+${profile.status2}`;
+  const latest = entries[0];
+  if (latest) {
+    const ld = document.getElementById("homeLatestDate");
+    const lt = document.getElementById("homeLatestTitle");
+    const lb = document.getElementById("homeLatestBody");
+    if (ld) ld.textContent = latest.date;
+    if (lt) lt.textContent = latest.title;
+    if (lb) lb.textContent = latest.body;
+  }
+}
+
+document.querySelectorAll("[data-jump-tab]").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.jumpTab));
+});
+
+function renderGallery() {
+  const grid = document.getElementById("galleryGrid");
+  const pill = document.getElementById("galleryCountPill");
+  if (!grid) return;
+  if (pill) pill.textContent = `${galleryPhotos.length} ${galleryPhotos.length === 1 ? "photo" : "photos"}`;
+  grid.innerHTML = "";
+  if (galleryPhotos.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "gb-empty-box";
+    empty.style.gridColumn = "1 / -1";
+    empty.textContent = "ยังไม่มีรูปภาพ กดปุ่ม + เพิ่มรูปภาพ เพื่อเริ่มเก็บความทรงจำได้เลย";
+    grid.appendChild(empty);
+    return;
+  }
+  galleryPhotos.forEach(p => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "gallery-card";
+    card.innerHTML = `
+      <div class="gallery-thumb"><img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.caption)}" /></div>
+      <div class="gallery-cap">${escapeHtml(p.caption)}</div>
+      <div class="gallery-date font-typewriter">${escapeHtml(p.date || "")}</div>
+    `;
+    card.addEventListener("click", () => openLightbox(p.id));
+    grid.appendChild(card);
+  });
+}
+
+function openLightbox(id) {
+  const p = galleryPhotos.find(x => x.id === id);
+  if (!p) return;
+  activeLightboxId = id;
+  document.getElementById("lightboxImg").src = p.src;
+  document.getElementById("lightboxCaption").textContent = p.caption;
+  document.getElementById("lightboxDate").textContent = p.date || "";
+  document.getElementById("lightboxModal").classList.add("open");
+}
+const lbModal = document.getElementById("lightboxModal");
+document.getElementById("closeLightboxBtn").addEventListener("click", () => lbModal.classList.remove("open"));
+lbModal.addEventListener("click", e => { if (e.target === lbModal) lbModal.classList.remove("open"); });
+document.getElementById("deleteGalleryBtn").addEventListener("click", () => {
+  if (!activeLightboxId) return;
+  galleryPhotos = galleryPhotos.filter(x => x.id !== activeLightboxId);
+  saveJSON("angxx1_gallery_v1", galleryPhotos);
+  lbModal.classList.remove("open");
+  renderGallery();
+  showToast("ลบรูปภาพแล้ว");
+});
+
+const gModal = document.getElementById("galleryModal");
+document.getElementById("openGalleryModalBtn").addEventListener("click", () => {
+  pendingGalleryData = "";
+  document.getElementById("galleryForm").reset();
+  gModal.classList.add("open");
+});
+const closeGModal = () => gModal.classList.remove("open");
+document.getElementById("closeGalleryModalBtn").addEventListener("click", closeGModal);
+document.getElementById("cancelGalleryModalBtn").addEventListener("click", closeGModal);
+gModal.addEventListener("click", e => { if (e.target === gModal) closeGModal(); });
+
+document.getElementById("gPhotoFile").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => { pendingGalleryData = ev.target.result; };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("galleryForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const urlVal = document.getElementById("gPhotoUrl").value.trim();
+  const cap = document.getElementById("gPhotoCaption").value.trim();
+  const srcVal = pendingGalleryData || urlVal;
+  if (!srcVal) { showToast("เลือกรูปหรือวางลิงก์รูปภาพก่อนครับ"); return; }
+  const now = new Date();
+  const dateStr = `${String(now.getDate()).padStart(2, "0")}.${String(now.getMonth() + 1).padStart(2, "0")}.${now.getFullYear()}`;
+  galleryPhotos.unshift({ id: "ph" + Date.now(), src: srcVal, caption: cap || "photo", date: dateStr });
+  saveJSON("angxx1_gallery_v1", galleryPhotos);
+  closeGModal();
+  renderGallery();
+  showToast("เพิ่มรูปลงแกลเลอรีแล้ว!");
+});
