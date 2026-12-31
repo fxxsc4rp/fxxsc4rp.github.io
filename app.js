@@ -394,10 +394,24 @@ const STICKERS = {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = ev => {
-        pendingAvatarType = "upload";
-        pendingAvatarValue = ev.target.result;
-        drawAvatarPicker();
-        showToast("เลือกรูปโปรไฟล์ใหม่แล้ว กดบันทึกได้เลย!");
+        const img = new Image();
+        img.onload = () => {
+          // ย่อขนาดรูปอัตโนมัติ (160x160 JPEG) เพื่อให้ไม่เกินลิมิต 50,000 ตัวอักษรของ Google Sheets
+          const max = 160;
+          const scale = Math.min(1, max / Math.max(img.width, img.height));
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          pendingAvatarType = "upload";
+          pendingAvatarValue = canvas.toDataURL("image/jpeg", 0.72);
+          drawAvatarPicker();
+          showToast("ย่อและเลือกรูปโปรไฟล์แล้ว กดบันทึกได้เลย!");
+        };
+        img.onerror = () => showToast("อ่านไฟล์รูปไม่สำเร็จ");
+        img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     });
