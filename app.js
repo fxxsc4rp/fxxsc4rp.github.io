@@ -38,8 +38,8 @@ const STICKERS = {
     const DEFAULT_PROFILE = {
       title: "angxx1.",
       handle: "@angxxl1",
-      age: "อายุ: ⚞𓈒 15-16 𓐆ᥩ⁞",
-      pronouns: "สรรพนาม: ﹒ she / her 𓏽𓏔。",
+      age: "⚞ 15-16 𓐆ᥩ⁞",
+      pronouns: "she / her 𓏽𓏔。",
       centerBio: "ᣟ݂𓎐 ◍ 𓏺𖡻  🐇  ݂ ݃ 𓈒パ\n𓂂⃨◌݄𐀴𓏺͚ 𓈒ֵ۫   ˚@fxxscrp34˚  ̩̩̥𓈒ֺּׅ  ᕱ݂  ຼ",
       likes: "ꆬ་ ݂۫✿̲ ノ ჩu𝘨ᧉ̱ ꜱωᥱᥱt tοοt𝕣 🐰 ᩙᩙ ᣟᥥ⑅𓏼ᣟ݂\nֺ𓏽 ᧁᨡოꫀ ⑅۫ c𝕠𝚍ꫀ𝚒nꫀ ͜ꪒ⑅݂ꪒ ᣟ݂ꮚ",
       agreements: "୨゛agreements  ♡\n⑅ be nice\n⑅ just my lil space\n⑅ no drama pls",
@@ -296,6 +296,9 @@ const STICKERS = {
       });
     }
     document.getElementById("openComposerBtn").addEventListener("click", () => {
+      ensureAdminField(document.getElementById("composerForm"), "composerAdminKey");
+      const ck = document.getElementById("composerAdminKey");
+      if (ck) ck.value = savedAdminKey;
       const now = new Date();
       document.getElementById("newDate").value = `${String(now.getDate()).padStart(2, "0")}.${String(now.getMonth() + 1).padStart(2, "0")}.${now.getFullYear()}`;
       const draw = () => renderStickerPicker("stickerPicker", selectedSticker, k => { selectedSticker = k; draw(); });
@@ -332,13 +335,21 @@ const STICKERS = {
       renderDiary();
       renderHome();
       if (guestbookApiUrl) {
+        const keyInput = document.getElementById("composerAdminKey");
+        const keyVal = keyInput ? keyInput.value.trim() : savedAdminKey;
+        if (keyVal) { savedAdminKey = keyVal; saveJSON("angxx1_admin_key_v1", keyVal); }
         try {
-          await fetch(guestbookApiUrl, {
+          const resp = await fetch(guestbookApiUrl, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "add_entry", ...newEntry })
+            body: JSON.stringify({ action: "add_entry", key: keyVal, ...newEntry })
           });
-          showToast("บันทึกหน้าใหม่ขึ้น Google Sheets แล้ว!");
+          const resJson = await resp.json().catch(() => ({ ok: true }));
+          if (resJson && resJson.ok === false) {
+            showToast("รหัสแอดมินไม่ถูกต้อง (บันทึกเฉพาะในเครื่องนี้เท่านั้น)");
+          } else {
+            showToast("บันทึกหน้าใหม่ขึ้น Google Sheets แล้ว!");
+          }
         } catch (err) {
           showToast("บันทึกในเครื่องแล้ว (เชื่อมต่อชีตไม่สำเร็จ)");
         }
@@ -357,6 +368,9 @@ const STICKERS = {
       );
     }
     document.getElementById("openProfileBtn").addEventListener("click", () => {
+      ensureAdminField(document.getElementById("profileForm"), "profileAdminKey");
+      const pk = document.getElementById("profileAdminKey");
+      if (pk) pk.value = savedAdminKey;
       document.getElementById("pTitle").value = profile.title;
       document.getElementById("pHandle").value = profile.handle;
       document.getElementById("pAge").value = profile.age;
@@ -388,7 +402,7 @@ const STICKERS = {
       reader.readAsDataURL(file);
     });
 
-    document.getElementById("profileForm").addEventListener("submit", e => {
+    document.getElementById("profileForm").addEventListener("submit", async e => {
       e.preventDefault();
       profile = {
         ...profile,
@@ -408,7 +422,28 @@ const STICKERS = {
       renderProfile();
       renderHome();
       closeProfile();
-      showToast("อัปเดตโปรไฟล์และ bio แล้ว");
+      if (guestbookApiUrl) {
+        const keyInput = document.getElementById("profileAdminKey");
+        const keyVal = keyInput ? keyInput.value.trim() : savedAdminKey;
+        if (keyVal) { savedAdminKey = keyVal; saveJSON("angxx1_admin_key_v1", keyVal); }
+        try {
+          const resp = await fetch(guestbookApiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "update_profile", key: keyVal, profile })
+          });
+          const resJson = await resp.json().catch(() => ({ ok: true }));
+          if (resJson && resJson.ok === false) {
+            showToast("รหัสแอดมินไม่ถูกต้อง — แก้ไขเฉพาะในเครื่องนี้เท่านั้น");
+          } else {
+            showToast("ซิงค์โปรไฟล์ขึ้น Google Sheets ทุกเครื่องแล้ว!");
+          }
+        } catch (err) {
+          showToast("อัปเดตในเครื่องแล้ว (เชื่อมต่อชีตไม่สำเร็จ)");
+        }
+      } else {
+        showToast("อัปเดตโปรไฟล์และ bio แล้ว");
+      }
     });
 
     document.getElementById("resetProfileBtn").addEventListener("click", () => {
@@ -558,6 +593,16 @@ const STICKERS = {
     // วางลิงก์ Web App จาก Google Apps Script ตรงนี้ก็ได้ หรือวางผ่านปุ่มตั้งค่าบนหน้าเว็บ
     const DEFAULT_GUESTBOOK_API_URL = "https://script.google.com/macros/s/AKfycbw6IJfDl1I9IjAb5LaOQeIrNy6_mB0d-zQQ4Wp7Y1eEPAe9-ccTgdYMm1rBh-3AZPI/exec";
     let guestbookApiUrl = loadJSON("angxx1_gb_api_url_v1", "") || DEFAULT_GUESTBOOK_API_URL;
+    let savedAdminKey = loadJSON("angxx1_admin_key_v1", "");
+
+    function ensureAdminField(formEl, inputId) {
+      if (!formEl || document.getElementById(inputId)) return;
+      const wrap = document.createElement("div");
+      wrap.className = "field";
+      wrap.innerHTML = `<label for="${inputId}">รหัสแอดมิน (เฉพาะเจ้าของเว็บ — ตรวจที่ Apps Script)</label><input id="${inputId}" type="password" autocomplete="off" placeholder="ใส่รหัสลับเพื่อบันทึกขึ้นเว็บจริง" />`;
+      const actions = formEl.lastElementChild;
+      formEl.insertBefore(wrap, actions);
+    }
     let gbNotes = loadJSON("angxx1_gb_local_v1", []);
     let gbLikedIds = loadJSON("angxx1_gb_liked_v1", []);
     let gbSelectedSticker = "gb_bunny";
@@ -671,6 +716,13 @@ const STICKERS = {
           entries = data.entries;
           saveJSON("angxx1_entries_v3", entries);
           renderDiary();
+          renderHome();
+        }
+        if (data.profile && typeof data.profile === "object" && data.profile.handle) {
+          profile = { ...profile, ...data.profile };
+          saveJSON("angxx1_profile_v3", profile);
+          renderProfile();
+          renderHome();
         }
       } catch (e) {
         showToast("ดึงข้อมูลจาก Google Sheets ไม่สำเร็จ");
